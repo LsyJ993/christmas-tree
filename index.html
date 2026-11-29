@@ -34,7 +34,7 @@
   try {
     // GitHub Pages 用 chunked 传输，拿不到 content-length，这里写死 tree.html 的字节数用于算百分比
     // 同时把字节数当作版本号，重建后自动绕过旧缓存
-    var EXPECTED = 7092296;
+    var EXPECTED = 7092214;
     var res = await fetch('./tree.html?v=' + EXPECTED);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     var total = Number(res.headers.get('content-length')) || EXPECTED;
@@ -71,4 +71,5 @@
 </script>
 </body>
 </html>
+
 
