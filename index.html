@@ -34,7 +34,9 @@
   try {
     var res = await fetch('./tree.html', { cache: 'force-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    var total = Number(res.headers.get('content-length')) || 0;
+    // GitHub Pages 用 chunked 传输，拿不到 content-length，这里写死 tree.html 的字节数用于算百分比
+    var EXPECTED = 7091976;
+    var total = Number(res.headers.get('content-length')) || EXPECTED;
     var chunks = [];
     var got = 0;
     if (res.body && res.body.getReader) {
